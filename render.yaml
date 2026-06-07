@@ -1,0 +1,38 @@
+# Render Blueprint — deploy with one click via render.com (New + > Blueprint).
+# Secrets (sync: false) are NOT stored here; you set them in the Render dashboard.
+services:
+  - type: web
+    name: xauusd-signal-bot
+    runtime: python
+    # 'free' = no cost. It spins down after ~15 min idle, so opening the
+    # dashboard takes ~30-60s to cold-start, and alerts pause while asleep.
+    # Upgrade to 'starter' (~$7/mo) later for always-on 24/7 alerts. See DEPLOY.md.
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_SOURCE
+        value: OANDA
+      - key: OANDA_ENV
+        value: practice          # change to "live" for a live account
+      - key: OANDA_TOKEN
+        sync: false              # set in dashboard (secret)
+      - key: OANDA_ACCOUNT
+        sync: false
+      - key: NOTIFY_CHANNELS
+        value: whatsapp
+      - key: WHATSAPP_PHONE
+        sync: false
+      - key: WHATSAPP_APIKEY
+        sync: false
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT
+        sync: false
+      - key: DASH_USER
+        value: admin
+      - key: DASH_PASSWORD
+        sync: false              # REQUIRED — protects your public URL
+      - key: PYTHONUNBUFFERED
+        value: "1"

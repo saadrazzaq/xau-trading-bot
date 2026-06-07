@@ -1,0 +1,13 @@
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+Flask>=3.0          # live web dashboard (dashboard.py)
+gunicorn>=21.2      ; platform_system != "Windows"     # production WSGI server (cloud)
+# Indicators are implemented manually in indicators.py (no pandas-ta) to stay
+# compatible with NumPy 2.x.
+
+# ── Data feed: install the one(s) you use (config.DATA_SOURCE) ──
+# MT5 is Windows-only; on the Linux cloud host it is skipped automatically and
+# you run with DATA_SOURCE=OANDA.
+MetaTrader5>=5.0.45   ; platform_system == "Windows"   # DATA_SOURCE = "MT5"
+oandapyV20>=0.7.2                                       # DATA_SOURCE = "OANDA"
